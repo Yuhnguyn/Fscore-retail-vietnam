@@ -19,6 +19,26 @@ Tại thị trường cận biên như Việt Nam, việc đánh giá rủi ro t
 - **Engine Excel:** Khai thác sức mạnh của `Power Query`, Dynamic Arrays và các hàm lookup phức tạp (`XLOOKUP`, `INDEX-MATCH`, `IFERROR`) để tự động mapping BCTC của 256 doanh nghiệp. Các Sheet được chia lớp: `[Raw Data] -> [Items Mapping] -> [YoY Ratios] -> [Piotroski Score]`.
 - **Pipeline Python (Backtesting):** Ứng dụng Python (Pandas, SciPy, Matplotlib) để thu thập lịch sử giá đóng cửa, tính toán lợi nhuận (Return) và thực hiện kiểm định thống kê Bootstrapping / T-test nhằm đánh giá Alpha của danh mục đạt điểm F-Score >= 7 trên thực tế đầu tư.
 
+## 📸 Giao diện & Trực quan hóa (Screenshots)
+
+### 1. Dashboard Đánh giá Piotroski F-Score (Excel)
+Giao diện trực quan cho phép tra cứu nhanh sức khỏe tài chính và điểm số Piotroski cấu thành của từng doanh nghiệp qua các năm.
+![Piotroski F-Score Dashboard](reports/screenshots/fscore_dashboard.png)
+
+### 2. Hệ thống Database & Mapping Công thức (Excel)
+Minh họa hệ thống xử lý sử dụng các hàm tham chiếu phức tạp (XLOOKUP, INDEX-MATCH) để làm sạch và tự động hóa dữ liệu.
+![Excel Database & Formulas](reports/screenshots/excel_formulas.png)
+*(Lưu ý: Bạn nhớ chụp 1 bức ảnh thấy rõ thanh công thức và lưu với tên `excel_formulas.png` vào folder `reports/screenshots/` nhé)*
+
+### 3. Phân tích Xu hướng & Rủi ro ngành Bán lẻ (Python Visualization)
+Trực quan hóa sự dịch chuyển sức khỏe tài chính và phân bổ rủi ro tín dụng của 256 doanh nghiệp thông qua Python (Matplotlib/Seaborn).
+
+**Phân phối Điểm số F-Score toàn ngành (2022-2025)**
+![F-Score Histogram](reports/fscore_results/01_Histogram_KyQuy_v3.png)
+
+**Tỷ trọng Doanh nghiệp theo Nhóm rủi ro**
+![F-Score Stacked Bar](reports/fscore_results/02_StackedBar_Groups_v3.png)
+
 ## 💡 Tiêu chí Đánh giá Lõi (Core Scoring Logic)
 Hệ thống sử dụng các phép toán điều kiện hóa 9 rào cản tài chính độc lập (Pass = 1, Fail = 0):
 1. **Khả năng sinh lời (Profitability):** Lợi nhuận gộp dương, Dòng tiền HĐKD (CFO) dương, CFO lớn hơn ROA (chặn thủ thuật Accruals).
